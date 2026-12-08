@@ -197,7 +197,6 @@ Text práce a seminár:
 - [ ] **Bezpečnosť:** Ochrana pred návratom k staršej verzii firmvéru
 - [ ] **Bezpečnosť:** Uzamknutie ladiaceho portu pri výrobe
 - [ ] **Bezpečnosť:** Podpisovanie používateľských skriptov
-- [ ] Citácia použitia AI v literatúre
 - [ ] Diskusia, úvod, záver a abstrakty
 - [ ] Finalizácia textu diplomovej práce
 - [ ] Príprava obhajoby
