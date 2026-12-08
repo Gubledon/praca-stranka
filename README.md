@@ -1,99 +1,114 @@
-# Diplomová práca, Návrh a implementácia firmvéru pre IoT zariadenie Hardwario GLIDER
+# Diplomová práca: IoT platforma GLIDER
 
-> Centrálny prehľad diplomového projektu. Obsahuje PDF, aktuálne verzie materiálov, krátky popis, ciele a kalendár splnených a plánovaných úloh.
+Stránka diplomovej práce. Sú tu aktuálne verzie textu a prezentácie, stav práce a odkazy na materiály k predmetu Projektový seminár 2.
 
-**Autor:** Nikolas Gubančok
-**Pracovisko:** FMFI UK, Bratislava
-**Akademický rok:** 2025 / 2026
-**Školiteľ:** RNDr. Jozef Šiška
-
----
-
-## Krátky popis projektu
-
-Cieľom práce je navrhnúť a implementovať firmvér pre priemyselné IoT zariadenie Hardwario **GLIDER** postavené nad čipom Nordic **nRF9151 SiP** (Arm Cortex-M33, integrovaný LTE-M / NB-IoT modem). Firmvér beží v non-secure svete oddelenom od Trusted Firmware-M (TF-M) hardvérovou izoláciou TrustZone-M, komunikuje s GLIDER cloudom cez MQTT v protokole JSON-RPC 2.0 a ovláda fyzické periférie: štyri analógové vstupy, dva reléové výstupy a desať teplotných kanálov.
-
-Práca okrem samotnej implementácie analyzuje **bezpečnostné požiadavky IoT firmvéru** a porovnáva aktuálny stav s odporúčaniami z troch recenzovaných vedeckých prác.
+**Autor:** Bc. Nikolas Gubančok
+**Školiteľ:** RNDr. Jozef Šiška, PhD.
+**Pracovisko:** Katedra aplikovanej informatiky, FMFI UK, Bratislava
+**Študijný program:** Aplikovaná informatika
+**Jazyk práce:** angličtina
+**Stav k:** 8. decembru 2026
 
 ---
 
-## Aktuálne verzie materiálov
+## O čom je práca
 
-| Dokument | Súbor | Popis |
+GLIDER je kontrolér so štyrmi vstupmi, dvoma reléovými výstupmi a až desiatimi teplomermi, ktorý sa pripája do cloudu cez mobilnú sieť LTE-M. Má nahradiť staršie GSM kontroléry ovládané cez SMS a prezvonenie, pretože operátori 2G siete vypínajú. V bakalárskej práci vznikol softvér platformy so simulovanými zariadeniami. Diplomová práca má tri ciele:
+
+1. Napísať firmvér pre skutočný hardvér (Nordic nRF9151, Zephyr RTOS, nRF Connect SDK).
+2. Vybrať protokol medzi zariadením a cloudom na základe merania na reálnej sieti, nie odhadom (MQTT cez TLS oproti CoAP cez DTLS).
+3. Zabezpečiť zariadenie a jeho spojenie s cloudom.
+
+---
+
+## Materiály
+
+| Čo | Súbor | Poznámka |
 |---|---|---|
-| **Diplomová práca (PDF)** | [`diplomovka.pdf`](./diplomovka.pdf) | Aktuálna verzia textu práce |
-| Prehľad projektu (PDF) | [`thesis_project.pdf`](./thesis_project.pdf) | Krátky popis, ciele, kalendár úloh |
-| Prezentácia (PPTX) | [`glider_thesis.pptx`](./glider_thesis.pptx) | 13 slajdov v slovenčine |
+| **Text práce (PDF)** | [`diplomovka.pdf`](./diplomovka.pdf) | Preklad z 8. decembra 2026, LaTeX, s titulnými stranami, abstraktmi, obsahom a literatúrou |
+| **Prezentácia na predobhajobu (PPTX)** | [`predobhajoba.pptx`](./predobhajoba.pptx) | 12 slajdov v angličtine, 11. decembra 2026 |
+| Graf z nočných meraní (PDF) | [`longrun-histogram.pdf`](./longrun-histogram.pdf) | Čas od odoslania príkazu po jeho potvrdenie, CoAP a MQTT, obrázok 6.1 v práci |
+
+Staršie materiály z letného semestra (máj 2026, ešte s MQTT): [`thesis_project.pdf`](./thesis_project.pdf) a [`glider_thesis.pptx`](./glider_thesis.pptx).
 
 ---
 
-## Ciele práce
+## Stav textu
 
-1. **Navrhnúť firmvérovú architektúru** nad nRF Connect SDK pre nRF9151 s hardvérovou izoláciou TF-M (Secure / Non-Secure).
-2. **Implementovať LTE-M komunikáciu** s MQTT brokerom Eclipse Mosquitto a JSON-RPC 2.0 protokolom (snake_case metódy).
-3. **Riadiť periférie a konfiguráciu**, analógové vstupy, reléové výstupy, 1-Wire teplomery, perzistencia nastavení v NVS a synchronizácia s cloudom.
-4. **Analyzovať bezpečnostné požiadavky**, identifikovať hrozby, porovnať aktuálny stav s literatúrou (Sicari 2015, Dinculeană & Cheng 2019, Pinto & Santos 2019) a navrhnúť kroky k zabezpečeniu (MQTTS, X.509, signed FOTA, PSA attestation).
+Práca má sedem kapitol, úvod, záver a dve prílohy. Názvy všetkých kapitol a podkapitol sú v obsahu PDF.
 
----
+| Kapitola | Stav |
+|---|---|
+| Introduction | osnova |
+| 1 Background and related work | **napísaná** (mobilný IoT a vypínanie 2G, LTE-M a NB-IoT, MQTT a CoAP, DTLS, príbuzné zariadenia, GLIDER pred touto prácou) |
+| 2 Hardware platform and software stack | **napísané** časti 2.1 až 2.3 (nRF9151, Zephyr RTOS, nRF Connect SDK); zvyšok rozpísaný (Trusted Firmware-M, bezpečný štart a aktualizácie firmvéru, Lua, serverová strana) |
+| 3 Goals and methodology | osnova |
+| 4 Design | osnova |
+| 5 Implementation | osnova |
+| 6 Research and results | **napísané** časti 6.1 až 6.9 (porovnanie CoAP a MQTT); merania spotreby, funkčné a bezpečnostné testy ešte chýbajú |
+| 7 Discussion | osnova |
+| Conclusion | osnova |
 
-## Kalendár úloh
-
-### Splnené úlohy
-
-- [x] Analýza zadania a hardvérovej platformy (nRF9151 SiP)
-- [x] Návrh modulárnej firmvérovej architektúry (3 vlákna + system workqueue)
-- [x] Skeleton projektu v nRF Connect SDK, build pre `nrf9151dk/nrf9151/ns` (TF-M)
-- [x] Perzistencia nastavení cez Zephyr NVS settings subsystem
-- [x] Shell rozhranie pre debug a manuálne testovanie
-- [x] LTE-M pripojenie cez Connection Manager (asynchrónne, non-blocking)
-- [x] Synchronizácia času z modemu (UTC)
-- [x] MQTT klient nad `net/mqtt.h` s runtime-configurable parametrami z NVS
-- [x] Auto-reconnect s exponenciálnym backoff (1 s → 5 min)
-- [x] Last Will and Testament (retained offline status)
-- [x] JSON-RPC 2.0 builder a parser (cJSON)
-- [x] Publikovanie `device_status` (retained) s telemetriou z modemu
-- [x] Periodický `device_report` (configurable interval)
-- [x] GPIO výstupy out1, out2 + handler pre `set_output` RPC
-- [x] Prijímanie `update_settings` z cloudu + persistence do NVS
-- [x] SAADC vstupy in1 až in4 (12-bit ADC v `device_report`)
-- [x] Štúdium 3 vedeckých článkov o bezpečnosti IoT firmvéru
-- [x] Návrh prezentácie a sprievodného textu pre obhajobu
-
-### Plánované úlohy
-
-- [ ] Prahové alerting vstupov (`device_alert` pri prekročení limitu)
-- [ ] 1-Wire teplomery DS18B20 (t1 až t10)
-- [ ] Automation engine (pravidlá event → action)
-- [ ] Kalendárne plánovanie akcií (RRule)
-- [ ] Offline message queue (bufferovanie počas straty pripojenia)
-- [ ] Watchdog a graceful shutdown
-- [ ] FOTA download a MCUboot apply
-- [ ] **Bezpečnosť:** Prechod na MQTTS (TLS 1.2, port 8883)
-- [ ] **Bezpečnosť:** X.509 mutual authentication cez `modem_key_mgmt`
-- [ ] **Bezpečnosť:** ECDSA-P256 podpis FOTA obrazov cez PSA Crypto / TF-M
-- [ ] **Bezpečnosť:** Per-device topic ACL na Mosquitto brokeri
-- [ ] **Bezpečnosť:** PSA Initial Attestation Token pri registrácii zariadenia
-- [ ] Finalizácia textu diplomovej práce
-- [ ] Príprava obhajoby
+Kapitoly 1 a 2 sú v PDF na stranách 3 až 17, výskumná kapitola 6 na stranách 25 až 32.
 
 ---
 
-## Hardvér a technológie
+## Implementácia a výsledky
 
-- **SoC:** Nordic nRF9151 SiP (Arm Cortex-M33 @ 64 MHz, TrustZone-M)
-- **SDK:** nRF Connect SDK v2.9 + Zephyr RTOS
-- **Komunikácia:** LTE-M / NB-IoT → MQTT (Eclipse Mosquitto) → JSON-RPC 2.0
-- **Bezpečnosť:** Trusted Firmware-M, MCUboot (plánované), PSA Crypto (plánované)
-- **Cloud backend:** Express.js + MongoDB Atlas (mimo rozsahu BP)
+Firmvér beží na vývojovej doske nRF9151 DK na reálnej sieti LTE-M (SIM karta 1NCE):
+
+- zariadenie komunikuje s cloudom cez CoAP a DTLS 1.2 s vlastným kľúčom (PSK), ktorý je uložený v modeme,
+- príkaz z webovej aplikácie zariadenie potvrdí, nastavenia a skripty si sťahuje podľa revízie,
+- vstupy, výstupy a 1-Wire teplomery, alarmy, automatizácie, kalendár a používateľské skripty v jazyku Lua,
+- aktualizácia firmvéru cez sieť (MCUboot), pri neúspechu sa zariadenie vráti k predchádzajúcej verzii,
+- cloud (Go, SQLite) a webová aplikácia (SvelteKit), alarmy chodia na telefón ako push notifikácie.
+
+Výsledky merania, pre ktoré sme prešli z MQTT na CoAP (kapitola 6 práce):
+
+| Test | CoAP cez DTLS | MQTT cez TLS |
+|---|---|---|
+| Nočný beh, doručené príkazy | 135 zo 135 | 123 zo 123 |
+| Nočný beh, medián času príkazu | 661 ms | 798 ms |
+| Príkaz pre spiace zariadenie (PSM) | potvrdený za 469 ms, bez nového handshaku | stratený, zotavenie trvalo asi 35,8 s |
+| Dáta na jedno zobudenie | asi 0,25 kB | asi 1,4 kB (s novým pripojením) |
+| Správa 8 kB zo servera | 2,71 s (po blokoch) | 2,07 s (po obmedzení TLS záznamov na 1 kB) |
+| Reštart servera | 21 až 35 s (po úprave) | asi 6 s |
+
+Zdrojový kód firmvéru, cloudu a webovej aplikácie je v internom GitLabe firmy HARDWARIO, preto tu nie je.
 
 ---
 
-## Citované práce
+## Kľúčové články
 
-1. **Sicari, S., Rizzardi, A., Grieco, L. A., & Coen-Porisini, A.** (2015). Security, privacy and trust in Internet of Things: The road ahead. *Computer Networks*, 76, 146-164. https://doi.org/10.1016/j.comnet.2014.11.008
-2. **Dinculeană, D., & Cheng, X.** (2019). Vulnerabilities and Limitations of MQTT Protocol Used between IoT Devices. *Applied Sciences*, 9(5), 848. https://doi.org/10.3390/app9050848
-3. **Pinto, S., & Santos, N.** (2019). Demystifying Arm TrustZone: A Comprehensive Survey. *ACM Computing Surveys*, 51(6), Article 130. https://doi.org/10.1145/3291047
+1. **Hahm, O., Baccelli, E., Petersen, H., Tsiftes, N.** (2016). Operating Systems for Low-End Devices in the Internet of Things: A Survey. *IEEE Internet of Things Journal*, 3(5), 720-734. https://doi.org/10.1109/JIOT.2015.2505901
+2. **Lauridsen, M., Kovács, I. Z., Mogensen, P., Sørensen, M., Holst, S.** (2016). Coverage and Capacity Analysis of LTE-M and NB-IoT in a Rural Area. *IEEE 84th Vehicular Technology Conference (VTC-Fall)*. https://doi.org/10.1109/VTCFall.2016.7880946
+3. **Martinez, B., Adelantado, F., Bartoli, A., Vilajosana, X.** (2019). Exploring the Performance Boundaries of NB-IoT. *IEEE Internet of Things Journal*, 6(3), 5702-5712. https://doi.org/10.1109/JIOT.2019.2904799
+4. **Dizdarević, J., Carpio, F., Jukan, A., Masip-Bruin, X.** (2019). A Survey of Communication Protocols for Internet of Things and Related Challenges of Fog and Cloud Computing Integration. *ACM Computing Surveys*, 51(6), 1-29. https://doi.org/10.1145/3292674
+
+Úplný zoznam literatúry je na konci PDF.
 
 ---
 
-*Repozitár obsahuje len materiály k diplomovej práci. Samotný zdrojový kód firmvéru je hostovaný v internom GitLabe Hardwario.*
+## Kalendár
+
+### Hotové
+
+- [x] Firmvér na nRF9151 DK: LTE-M, vstupy a výstupy, 1-Wire teplomery, nastavenia v pamäti flash, shell
+- [x] Alarmy, automatizácie, kalendár a skripty v jazyku Lua na zariadení
+- [x] Merania CoAP cez DTLS a MQTT cez TLS na reálnej sieti (október 2026)
+- [x] Prechod spojenia zariadenia z MQTT na CoAP a DTLS s kľúčom pre každé zariadenie (november 2026)
+- [x] Režim s nízkou spotrebou (PSM) a príkazy čakajúce na zobudenie zariadenia
+- [x] Aktualizácia firmvéru cez sieť s návratom k predchádzajúcej verzii
+- [x] Bezpečnostné revízie firmvéru, cloudu, webovej aplikácie a CLI a oprava nálezov (október a november 2026)
+- [x] Kapitola 1, časti 2.1 až 2.3 a 6.1 až 6.9 textu práce
+- [x] Prezentácia na predobhajobu
+
+### Plánované
+
+- [ ] Zvyšok kapitoly 2 (Trusted Firmware-M, bezpečný štart a aktualizácie firmvéru, Lua, serverová strana)
+- [ ] Kapitoly 3, 4 a 5 (ciele a metodika, návrh, implementácia)
+- [ ] Meranie spotreby skutočným meraním prúdu (zatiaľ je náboj len vypočítaný)
+- [ ] Bezpečnostné a funkčné testy v kapitole 6
+- [ ] Podpis firmvéru vlastným kľúčom a uzamknutie ladiaceho portu
+- [ ] Diskusia, úvod, záver a abstrakty
+- [ ] Obhajoba
