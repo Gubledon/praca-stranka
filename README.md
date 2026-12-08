@@ -91,24 +91,113 @@ Zdrojový kód firmvéru, cloudu a webovej aplikácie je v internom GitLabe firm
 
 ## Kalendár
 
-### Hotové
+### Splnené úlohy (stav z mája 2026)
 
-- [x] Firmvér na nRF9151 DK: LTE-M, vstupy a výstupy, 1-Wire teplomery, nastavenia v pamäti flash, shell
-- [x] Alarmy, automatizácie, kalendár a skripty v jazyku Lua na zariadení
-- [x] Merania CoAP cez DTLS a MQTT cez TLS na reálnej sieti (október 2026)
-- [x] Prechod spojenia zariadenia z MQTT na CoAP a DTLS s kľúčom pre každé zariadenie (november 2026)
-- [x] Režim s nízkou spotrebou (PSM) a príkazy čakajúce na zobudenie zariadenia
-- [x] Aktualizácia firmvéru cez sieť s návratom k predchádzajúcej verzii
-- [x] Bezpečnostné revízie firmvéru, cloudu, webovej aplikácie a CLI a oprava nálezov (október a november 2026)
-- [x] Kapitola 1, časti 2.1 až 2.3 a 6.1 až 6.9 textu práce
-- [x] Prezentácia na predobhajobu
+- [x] Analýza zadania a hardvérovej platformy (nRF9151 SiP)
+- [x] Návrh modulárnej firmvérovej architektúry (3 vlákna + system workqueue)
+- [x] Skeleton projektu v nRF Connect SDK, build pre `nrf9151dk/nrf9151/ns` (TF-M)
+- [x] Perzistencia nastavení cez Zephyr NVS settings subsystem
+- [x] Shell rozhranie pre debug a manuálne testovanie
+- [x] LTE-M pripojenie cez Connection Manager (asynchrónne, non-blocking)
+- [x] Synchronizácia času z modemu (UTC)
+- [x] MQTT klient nad `net/mqtt.h` s runtime-configurable parametrami z NVS
+- [x] Auto-reconnect s exponenciálnym backoff (1 s → 5 min)
+- [x] Last Will and Testament (retained offline status)
+- [x] JSON-RPC 2.0 builder a parser (cJSON)
+- [x] Publikovanie `device_status` (retained) s telemetriou z modemu
+- [x] Periodický `device_report` (configurable interval)
+- [x] GPIO výstupy out1, out2 + handler pre `set_output` RPC
+- [x] Prijímanie `update_settings` z cloudu + persistence do NVS
+- [x] SAADC vstupy in1 až in4 (12-bit ADC v `device_report`)
+- [x] Štúdium 3 vedeckých článkov o bezpečnosti IoT firmvéru
+- [x] Návrh prezentácie a sprievodného textu pre obhajobu
 
-### Plánované
+### Splnené úlohy od mája 2026
+
+Firmvér, funkcie zariadenia:
+
+- [x] Prvé pripojenie na reálnu sieť LTE-M so SIM kartou 1NCE (jún 2026)
+- [x] Prahové alarmy vstupov (`device_alert` pri prekročení limitu)
+- [x] 1-Wire teplomery DS18B20 (t1 až t10), rozlíšené podľa 64-bitového čísla
+- [x] Digitálny a analógový režim vstupov na tých istých pinoch
+- [x] Režim počítadla impulzov na vstupoch
+- [x] Automatizácie (pravidlá udalosť → akcia) priamo na zariadení
+- [x] Kalendárne plánovanie akcií
+- [x] Používateľské skripty v jazyku Lua v sandboxe (24 KiB pamäte, 5 s na jeden beh)
+- [x] Správy zo skriptu do cloudu (`glider.uplink()`), cieľ registruje administrátor
+- [x] Hardvérový watchdog a riadený reštart s rozlúčkovou správou
+- [x] Zisťovanie schopností hardvéru (zariadenie hlási, čo má osadené)
+- [x] Zariadenie neposiela hotové texty, iba kľúč správy, vetu skladá cloud podľa jazyka čitateľa
+
+Firmvér, platforma a aktualizácie:
+
+- [x] Prechod na nRF Connect SDK 3.4.0 a Zephyr 4.4.0
+- [x] Zavádzač MCUboot a zostavenie cez sysbuild so statickým rozložením pamäte flash
+- [x] Aktualizácia firmvéru cez sieť (nRF Cloud powered by Memfault), obraz podpísaný ECDSA P-256
+- [x] Potvrdenie nového firmvéru až po 10 minútach behu s funkčným spojením, inak sa MCUboot vráti k predchádzajúcej verzii
+- [x] Refaktoring firmvéru v siedmich fázach (október 2026)
+- [x] Testy firmvéru na počítači (host testy) a kontrola, že sa obraz zmestí do slotu
+
+Výskum a spojenie zariadenia s cloudom:
+
+- [x] Vlastný CoAP server a MQTT broker v jazyku Go na meranie
+- [x] Merania CoAP cez DTLS a MQTT cez TLS na reálnej sieti LTE-M a NB-IoT (október 2026): ticho a spánok, príkazy z cloudu, nočné behy, príkaz pre spiace zariadenie, dáta na zobudenie, veľké správy, reštart servera
+- [x] Overenie, čo podporuje modem (DTLS 1.2, Connection ID, uloženie relácie pred spánkom, limity 1 kB a 2 kB)
+- [x] Rozhodnutie prejsť z MQTT na CoAP (2. novembra 2026)
+- [x] Nový protokol spojenia: JSON-RPC 2.0 cez CoAP a DTLS 1.2, správy do 1000 bajtov, väčšie dokumenty po blokoch
+- [x] Vlastný kľúč (PSK) pre každé zariadenie, uložený v modeme, na serveri sa dá zrušiť
+- [x] Fronta príkazov na serveri, doručenie cez Observe a potvrdenie každého príkazu zariadením
+- [x] Nastavenia a skript sa sťahujú podľa revízie
+- [x] Heartbeat 120 s a nový handshake hneď po prvom neúspešnom heartbeate
+- [x] Čas zo servera v každej odpovedi na stavovú správu
+- [x] Režim `low_power`: PSM, zobudenie, odoslanie zadržaných meraní a vyzdvihnutie čakajúcich príkazov
+- [x] Výrobné nahrávanie identity: IMEI ako identifikátor, claim token a QR kód, registrácia zariadenia ešte pred prvým zapnutím
+
+Bezpečnosť:
+
+- [x] Štyri revízie (firmvér, cloud, webová aplikácia, CLI) v októbri 2026: 189 nálezov, 176 opravených
+- [x] Revízia spojenia cez CoAP a nasadenia na server (november 2026)
+- [x] Rozpočet požiadaviek a uložených dát pre každé zariadenie na serveri
+- [x] Obmedzenie počtu handshakov, ktoré server spracúva naraz
+- [x] Výstup sa dá prepnúť najviac šesťkrát za minútu, zápisy do pamäte flash majú vlastný rozpočet
+- [x] Návrat k predchádzajúcemu APN, ak sa zariadenie s novým nepripojí
+- [x] Namiesto pôvodne plánovaného MQTTS s X.509 a ACL na brokeri je spojenie zabezpečené cez DTLS s PSK
+
+Cloud, webová aplikácia a nástroje:
+
+- [x] Prepis cloudu z Node.js a MongoDB do jazyka Go so SQLite
+- [x] Živé udalosti do prehliadača cez WebSocket a alarmy na telefón cez Web Push
+- [x] Webová aplikácia v SvelteKit ako PWA: prehľad zariadení, nastavenia, automatizácie, kalendár, editor skriptov
+- [x] Zjednodušené zobrazenie pre bežného používateľa (miesta, miestnosti, dlaždice, história hodnôt, sprievodca pridaním zariadenia)
+- [x] Priestory (spaces) s rolami, časovo obmedzený prístup a API tokeny s rozsahom práv
+- [x] Šablóny nastavení pre jedno aj viac zariadení
+- [x] Webhooky, cez ktoré sa dajú pripojiť SMS a volania tretích strán
+- [x] Nástroj `glider` pre príkazový riadok a MCP server
+- [x] Virtuálne zariadenie so scenármi na testovanie bez hardvéru
+- [x] Jednotkové, integračné a e2e testy (Go, vitest, Playwright) a fuzz testy pre kód, ktorý číta nedôveryhodný vstup
+- [x] Nasadenie na server (Caddy s Let's Encrypt, denná záloha)
+
+Text práce a seminár:
+
+- [x] Kapitola 1 (teória a súvisiace práce)
+- [x] Časti 2.1 až 2.3 (nRF9151, Zephyr RTOS, nRF Connect SDK)
+- [x] Časti 6.1 až 6.9 (výskumná kapitola, porovnanie CoAP a MQTT) s grafom a tabuľkami
+- [x] Štúdium ďalších článkov (Hahm 2016, Lauridsen 2016, Martinez 2019, Dizdarević 2019 a iné)
+- [x] Prezentácia na predobhajobu (12 slajdov)
+
+### Plánované úlohy
 
 - [ ] Zvyšok kapitoly 2 (Trusted Firmware-M, bezpečný štart a aktualizácie firmvéru, Lua, serverová strana)
 - [ ] Kapitoly 3, 4 a 5 (ciele a metodika, návrh, implementácia)
 - [ ] Meranie spotreby skutočným meraním prúdu (zatiaľ je náboj len vypočítaný)
+- [ ] Vyhodnotenie PSM a eDRX na sieťach viacerých operátorov v kapitole 6
+- [ ] Fronta správ počas výpadku spojenia (overiť a popísať)
 - [ ] Bezpečnostné a funkčné testy v kapitole 6
-- [ ] Podpis firmvéru vlastným kľúčom a uzamknutie ladiaceho portu
+- [ ] **Bezpečnosť:** Podpis firmvéru vlastným kľúčom namiesto vzorového z SDK
+- [ ] **Bezpečnosť:** Ochrana pred návratom k staršej verzii firmvéru
+- [ ] **Bezpečnosť:** Uzamknutie ladiaceho portu pri výrobe
+- [ ] **Bezpečnosť:** Podpisovanie používateľských skriptov
+- [ ] Citácia použitia AI v literatúre
 - [ ] Diskusia, úvod, záver a abstrakty
-- [ ] Obhajoba
+- [ ] Finalizácia textu diplomovej práce
+- [ ] Príprava obhajoby
