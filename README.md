@@ -7,7 +7,7 @@ Stránka diplomovej práce. Sú tu aktuálne verzie textu a prezentácie, stav p
 **Pracovisko:** Katedra aplikovanej informatiky, FMFI UK, Bratislava
 **Študijný program:** Aplikovaná informatika
 **Jazyk práce:** angličtina
-**Stav k:** 8. decembru 2026
+**Stav k:** 11. decembru 2026
 
 ---
 
@@ -25,8 +25,8 @@ GLIDER je kontrolér so štyrmi vstupmi, dvoma reléovými výstupmi a až desia
 
 | Čo | Súbor | Poznámka |
 |---|---|---|
-| **Text práce (PDF)** | [`diplomovka.pdf`](./diplomovka.pdf) | Preklad z 8. decembra 2026, LaTeX, s titulnými stranami, abstraktmi, obsahom a literatúrou |
-| **Prezentácia na predobhajobu (PPTX)** | [`predobhajoba.pptx`](./predobhajoba.pptx) | 12 slajdov v angličtine, 11. decembra 2026 |
+| **Text práce (PDF)** | [`diplomovka.pdf`](./diplomovka.pdf) | Preklad z 11. decembra 2026, LaTeX, s titulnými stranami, abstraktmi, obsahom a literatúrou |
+| **Prezentácia na predobhajobu (PPTX)** | [`predobhajoba.pptx`](./predobhajoba.pptx) | 13 slajdov v angličtine, 11. decembra 2026 |
 | Graf z nočných meraní (PDF) | [`longrun-histogram.pdf`](./longrun-histogram.pdf) | Čas od odoslania príkazu po jeho potvrdenie, CoAP a MQTT, obrázok 6.1 v práci |
 
 Staršie materiály z letného semestra (máj 2026, ešte s MQTT): [`thesis_project.pdf`](./thesis_project.pdf) a [`glider_thesis.pptx`](./glider_thesis.pptx).
@@ -41,7 +41,7 @@ Práca má sedem kapitol, úvod, záver a dve prílohy. Názvy všetkých kapito
 |---|---|
 | Introduction | osnova |
 | 1 Background and related work | **napísaná** (mobilný IoT a vypínanie 2G, LTE-M a NB-IoT, MQTT a CoAP, DTLS, príbuzné zariadenia, GLIDER pred touto prácou) |
-| 2 Hardware platform and software stack | **napísané** časti 2.1 až 2.3 (nRF9151, Zephyr RTOS, nRF Connect SDK); zvyšok rozpísaný (Trusted Firmware-M, bezpečný štart a aktualizácie firmvéru, Lua, serverová strana) |
+| 2 Hardware platform and software stack | **napísané** časti 2.1 až 2.5 (nRF9151, Zephyr RTOS, nRF Connect SDK, Trusted Firmware-M, bezpečný štart a aktualizácie firmvéru); zvyšok rozpísaný (Lua, serverová strana) |
 | 3 Goals and methodology | osnova |
 | 4 Design | osnova |
 | 5 Implementation | osnova |
@@ -49,7 +49,7 @@ Práca má sedem kapitol, úvod, záver a dve prílohy. Názvy všetkých kapito
 | 7 Discussion | osnova |
 | Conclusion | osnova |
 
-Kapitoly 1 a 2 sú v PDF na stranách 3 až 17, výskumná kapitola 6 na stranách 25 až 32.
+Kapitoly 1 a 2 sú v PDF na stranách 3 až 19, výskumná kapitola 6 na stranách 27 až 34.
 
 ---
 
@@ -180,14 +180,14 @@ Cloud, webová aplikácia a nástroje:
 Text práce a seminár:
 
 - [x] Kapitola 1 (teória a súvisiace práce)
-- [x] Časti 2.1 až 2.3 (nRF9151, Zephyr RTOS, nRF Connect SDK)
+- [x] Časti 2.1 až 2.5 (nRF9151, Zephyr RTOS, nRF Connect SDK, Trusted Firmware-M, bezpečný štart a aktualizácie firmvéru)
 - [x] Časti 6.1 až 6.9 (výskumná kapitola, porovnanie CoAP a MQTT) s grafom a tabuľkami
 - [x] Štúdium ďalších článkov (Hahm 2016, Lauridsen 2016, Martinez 2019, Dizdarević 2019 a iné)
-- [x] Prezentácia na predobhajobu (12 slajdov)
+- [x] Prezentácia na predobhajobu (13 slajdov)
 
 ### Plánované úlohy
 
-- [ ] Zvyšok kapitoly 2 (Trusted Firmware-M, bezpečný štart a aktualizácie firmvéru, Lua, serverová strana)
+- [ ] Zvyšok kapitoly 2 (Lua, serverová strana)
 - [ ] Kapitoly 3, 4 a 5 (ciele a metodika, návrh, implementácia)
 - [ ] Meranie spotreby skutočným meraním prúdu (zatiaľ je náboj len vypočítaný)
 - [ ] Vyhodnotenie PSM a eDRX na sieťach viacerých operátorov v kapitole 6
